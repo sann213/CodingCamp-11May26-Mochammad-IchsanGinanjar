@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Expense &amp; Budget Visualizer</h1>
+    
+    <!-- Dark/Light Mode Toggle -->
+    <div class="theme-toggle-container">
+      <button id="theme-toggle" aria-label="Toggle dark and light mode">
+        🌙 Dark Mode
+      </button>
+    </div>
+    <!-- Dark/Light Mode Toggle -->
+  </header>
+
+  <main>
+    <!-- Balance Section -->
+    <section id="balance-section" aria-label="Total Balance">
+      <h2>Total Balance</h2>
+      <p id="balance-display">$0.00</p>
+    </section>
+
+    <!-- Monthly Summary View -->
+    <section id="monthly-summary-section" aria-label="Monthly Summary">
+      <h2>Monthly Summary</h2>
+      <div class="summary-container">
+        <div class="summary-box">
+          <h3>This Month's Spending</h3>
+          <p id="monthly-spending-display">$0.00</p>
+        </div>
+        <div class="summary-box">
+          <label for="month-filter">Select Month:</label>
+          <input type="month" id="month-filter" name="monthFilter" />
+        </div>
+      </div>
+    </section>
+    <!-- AKHIR Monthly Summary View -->
+
+    <!-- Input Form Section -->
+    <section id="form-section" aria-label="Add Transaction">
+      <h2>Add Transaction</h2>
+      <form id="transaction-form" novalidate>
+        <div class="form-group">
+          <label for="item-name">Item Name</label>
+          <input type="text" id="item-name" name="itemName"
+                 maxlength="100" autocomplete="off" />
+          <span class="error-msg" id="item-name-error" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="amount">Amount</label>
+          <input type="number" id="amount" name="amount"
+                 min="0.01" max="999999999.99" step="0.01" />
+          <span class="error-msg" id="amount-error" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="" disabled selected>Select a category</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+          <span class="error-msg" id="category-error" role="alert" aria-live="polite"></span>
+        </div>
+        <button type="submit">Add Transaction</button>
+      </form>
+
+      <!-- AWAL Add Custom Category -->
+      <div class="custom-category-box">
+        <h3>Or Add Custom Category</h3>
+        <form id="custom-category-form" novalidate>
+          <div class="form-group">
+            <label for="new-category-name">New Category Name</label>
+            <input type="text" id="new-category-name" name="newCategoryName" maxlength="30" />
+            <span class="error-msg" id="custom-category-error" role="alert" aria-live="polite"></span>
+          </div>
+          <button type="submit" id="add-category-btn">Create Category</button>
+        </form>
+      </div>
+      <!-- AKHIR Add Custom Category -->
+    </section>
+
+    <!-- Transaction List Section -->
+    <section id="list-section" aria-label="Transaction History">
+      <h2>Transaction History</h2>
+      <ul id="transaction-list" aria-label="Transactions">
+        <!-- populated by Renderer.renderList() -->
+      </ul>
+    </section>
+
+    <!-- Chart Section -->
+    <section id="chart-section" aria-label="Spending Distribution">
+      <h2>Spending by Category</h2>
+      <canvas id="spending-chart" width="300" height="300"
+              role="img" aria-label="Pie chart of spending by category"></canvas>
+      <ul id="chart-legend" aria-label="Chart legend">
+        <!-- populated by Chart.render() -->
+      </ul>
+    </section>
+  </main>
+
+  <script defer src="js/app.js"></script>
+</body>
+</html>
